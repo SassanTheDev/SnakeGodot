@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=3 uid="uid://cu7xelxmlj1qs"]
+
+[ext_resource type="Script" uid="uid://cw50o3xui40s1" path="res://Source/Scenes/MainScene/MainScene.gd" id="1_vhuag"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pw2pt"]
+size = Vector2(1835, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhuag"]
+size = Vector2(1835, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_705sp"]
+size = Vector2(70, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3eu4s"]
+size = Vector2(70, 1080)
+
+[node name="MainScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vhuag")
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0.478277, 0.478277, 1)
+
+[node name="wall_top" type="Area2D" parent="."]
+
+[node name="texture" type="ColorRect" parent="wall_top"]
+offset_right = 1920.0
+offset_bottom = 40.0
+
+[node name="collision" type="CollisionShape2D" parent="wall_top"]
+position = Vector2(960, 0)
+shape = SubResource("RectangleShape2D_pw2pt")
+
+[node name="wall_bot" type="Area2D" parent="."]
+position = Vector2(0, 1080)
+
+[node name="texture" type="ColorRect" parent="wall_bot"]
+offset_top = -40.0
+offset_right = 1920.0
+
+[node name="collision" type="CollisionShape2D" parent="wall_bot"]
+position = Vector2(960, 0)
+shape = SubResource("RectangleShape2D_vhuag")
+
+[node name="wall_right" type="Area2D" parent="."]
+position = Vector2(1920, 0)
+
+[node name="texture" type="ColorRect" parent="wall_right"]
+offset_left = -35.0
+offset_bottom = 1080.0
+
+[node name="collision" type="CollisionShape2D" parent="wall_right"]
+position = Vector2(0, 540)
+shape = SubResource("RectangleShape2D_705sp")
+
+[node name="wall_left" type="Area2D" parent="."]
+
+[node name="texture" type="ColorRect" parent="wall_left"]
+offset_right = 35.0
+offset_bottom = 1080.0
+
+[node name="collision" type="CollisionShape2D" parent="wall_left"]
+position = Vector2(0, 540)
+shape = SubResource("RectangleShape2D_3eu4s")
+
+[node name="timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="area_entered" from="wall_top" to="." method="onWallTopAreaEntered"]
+[connection signal="area_entered" from="wall_bot" to="." method="onWallBotAreaEntered"]
+[connection signal="area_entered" from="wall_right" to="." method="onWallRightAreaEntered"]
+[connection signal="area_entered" from="wall_left" to="." method="onWallLeftAreaEntered"]
+[connection signal="timeout" from="timer" to="." method="onTimerTimeout"]

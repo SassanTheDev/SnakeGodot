@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://baadb3jokefmo"]
+
+[ext_resource type="Script" uid="uid://cns61y3nlhxc6" path="res://Source/SnakeGodot.gd" id="1_702ml"]
+[ext_resource type="PackedScene" uid="uid://cu7xelxmlj1qs" path="res://Source/Scenes/MainScene/MainScene.tscn" id="2_6cvi3"]
+[ext_resource type="PackedScene" uid="uid://buhudlibngf5e" path="res://Source/Characters/Snake/Snake.tscn" id="3_osrlq"]
+[ext_resource type="PackedScene" uid="uid://cocuifc23peyd" path="res://Source/Items/Food/Food.tscn" id="4_dwvjl"]
+
+[node name="SnakeGodot" type="Node"]
+script = ExtResource("1_702ml")
+
+[node name="Scenes" type="Node" parent="."]
+
+[node name="MainScene" parent="Scenes" instance=ExtResource("2_6cvi3")]
+
+[node name="Snake" parent="Scenes/MainScene" instance=ExtResource("3_osrlq")]
+position = Vector2(1060, 565)
+
+[node name="Food" parent="Scenes/MainScene" instance=ExtResource("4_dwvjl")]
+position = Vector2(1860, 1015)
+
+[node name="tail" type="Node" parent="Scenes/MainScene"]
